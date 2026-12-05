@@ -32,13 +32,10 @@ body{
   gap:18px;
 }
 
-/* ---------- الهيدر ---------- */
 .header h1{ font-size:1.4rem; font-weight:700; }
 .header .sub{ color:var(--muted); font-size:.85rem; margin-top:6px; }
 
-/* ---------- كروت عامة ---------- */
-.progress-card,
-.today-card{
+.progress-card, .today-card{
   background:var(--card);
   border:1px solid var(--line);
   border-radius:16px;
@@ -61,7 +58,6 @@ body{
 }
 .counter{ margin-top:10px; font-size:.78rem; color:var(--muted); }
 
-/* ---------- كارت النهارده ---------- */
 .today-head{
   display:flex; justify-content:space-between; align-items:center;
   gap:10px; flex-wrap:wrap;
@@ -114,10 +110,8 @@ body{
   font-family:inherit;
   font-size:.9rem;
   outline:none;
-  transition:border-color .2s;
 }
 .minutes-row input:focus{ border-color:var(--accent); }
-.minutes-row input::placeholder{ color:#5d6474; }
 .minutes-row button{
   background:var(--accent);
   color:#07230f;
@@ -129,9 +123,7 @@ body{
   font-family:inherit;
   cursor:pointer;
   white-space:nowrap;
-  transition:filter .2s, transform .1s;
 }
-.minutes-row button:active{ transform:scale(.96); }
 
 .note-box{ display:flex; flex-direction:column; gap:6px; }
 .note-box label{ font-size:.82rem; color:var(--muted); }
@@ -147,12 +139,9 @@ body{
   resize:vertical;
   min-height:70px;
   outline:none;
-  transition:border-color .2s;
 }
 .note-box textarea:focus{ border-color:var(--accent); }
-.note-box textarea::placeholder{ color:#5d6474; }
 
-/* ---------- فورم إضافة الكورس ---------- */
 .add-form{ display:flex; gap:8px; }
 .add-form input{
   flex:1; min-width:0;
@@ -164,9 +153,7 @@ body{
   font-size:.95rem;
   font-family:inherit;
   outline:none;
-  transition:border-color .2s;
 }
-.add-form input::placeholder{ color:#5d6474; }
 .add-form input:focus{ border-color:var(--accent); }
 .add-form button{
   background:var(--accent);
@@ -178,11 +165,8 @@ body{
   border-radius:12px;
   font-family:inherit;
   cursor:pointer;
-  transition:filter .2s, transform .1s;
 }
-.add-form button:active{ transform:scale(.96); }
 
-/* ---------- الكورسات ---------- */
 .courses-list{ display:flex; flex-direction:column; gap:16px; }
 .course{
   background:var(--card);
@@ -190,23 +174,15 @@ body{
   border-radius:16px;
   padding:16px;
   display:flex; flex-direction:column; gap:12px;
-  animation:pop .2s ease;
 }
-@keyframes pop{
-  from{ opacity:0; transform:translateY(6px); }
-  to{ opacity:1; transform:none; }
-}
+
 .course-head{
   display:flex; justify-content:space-between; align-items:flex-start; gap:10px;
 }
-.course-title{
-  font-size:1.05rem; font-weight:700; line-height:1.4; word-break:break-word;
-}
+.course-title{ font-size:1.05rem; font-weight:700; line-height:1.4; }
 .del-course{
   background:transparent; border:none; color:#5d6474;
-  font-size:1rem; cursor:pointer; padding:4px 8px;
-  border-radius:8px; flex:0 0 auto;
-  transition:color .2s, background .2s;
+  font-size:1rem; cursor:pointer; padding:4px 8px; border-radius:8px;
 }
 .del-course:hover{ color:var(--danger); background:#2a1a1d; }
 
@@ -220,25 +196,17 @@ body{
 }
 .check{
   width:24px; height:24px; flex:0 0 24px;
-  border-radius:50%;
-  border:2px solid #3a4152;
-  background:transparent;
-  color:#07230f;
+  border-radius:50%; border:2px solid #3a4152;
+  background:transparent; color:#07230f;
   font-size:.8rem; font-weight:700;
-  display:grid; place-items:center;
-  cursor:pointer;
-  transition:all .2s;
+  display:grid; place-items:center; cursor:pointer;
 }
 .lesson.done .check{ background:var(--accent); border-color:var(--accent); }
-.lesson-text{
-  flex:1; font-size:.88rem; line-height:1.5;
-  word-break:break-word; transition:color .2s;
-}
+.lesson-text{ flex:1; font-size:.88rem; line-height:1.5; }
 .lesson.done .lesson-text{ color:var(--muted); text-decoration:line-through; }
 .del{
   background:transparent; border:none; color:#5d6474;
-  font-size:.9rem; cursor:pointer; padding:4px 6px;
-  border-radius:8px; transition:color .2s, background .2s;
+  font-size:.9rem; cursor:pointer; padding:4px 6px; border-radius:8px;
 }
 .del:hover{ color:var(--danger); background:#2a1a1d; }
 .lesson-empty{ color:var(--muted); font-size:.82rem; text-align:center; padding:6px 0; }
@@ -249,29 +217,21 @@ body{
   background:var(--inner);
   border:1px solid var(--line);
   color:var(--text);
-  padding:10px 12px;
-  border-radius:10px;
-  font-size:.85rem;
-  font-family:inherit;
-  outline:none;
-  transition:border-color .2s;
+  padding:10px 12px; border-radius:10px;
+  font-size:.85rem; font-family:inherit; outline:none;
 }
-.add-lesson-form input::placeholder{ color:#5d6474; }
 .add-lesson-form input:focus{ border-color:var(--accent); }
 .add-lesson-form button{
   background:#2a3244; color:var(--text);
   border:1px solid var(--line);
   font-size:1.2rem; font-weight:700;
-  padding:0 16px; border-radius:10px;
-  font-family:inherit; cursor:pointer;
-  transition:background .2s, transform .1s;
+  padding:0 16px; border-radius:10px; font-family:inherit; cursor:pointer;
 }
 .add-lesson-form button:hover{ background:#343e54; }
-.add-lesson-form button:active{ transform:scale(.95); }
 
 .empty{ text-align:center; color:var(--muted); font-size:.85rem; padding:24px 0; }
 
 @media (min-width:600px){
   .app{ gap:22px; }
   .header h1{ font-size:1.7rem; }
-}
+}س
