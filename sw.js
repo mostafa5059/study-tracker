@@ -1,4 +1,4 @@
-const CACHE_NAME = 'study-tracker-v4'; // تم تغيير الإصدار لإجبار التحديث
+const CACHE_NAME = 'study-tracker-v5'; // تم تغيير الإصدار لإجبار التحديث
 const ASSETS = [
   './',
   './index.html',
