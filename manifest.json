@@ -1,6 +1,6 @@
 {
-  "name": "متابعة المذاكرة",
-  "short_name": "مذاكرة",
+  "name": "MindTrack",
+  "short_name": "MindTrack",
   "description": "تطبيق لمتابعة الكورسات والدروس والهدف اليومي وسلسلة الأيام المتتالية",
   "start_url": "./",
   "scope": "./",
