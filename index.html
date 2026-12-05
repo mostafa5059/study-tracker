@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متابعة المذاكرة</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#181b22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="مذاكرة">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+
+    <header class="header">
+      <h1>📚 متابعة المذاكرة</h1>
+      <p class="sub">هدف يومي • كورسات • دروس • ملاحظات</p>
+    </header>
+
+    <!-- التقدم الكلي -->
+    <section class="progress-card">
+      <div class="progress-top">
+        <span>التقدم الكلي</span>
+        <span id="globalPct" class="pct">0%</span>
+      </div>
+      <div class="bar"><div class="bar-fill" id="globalBarFill"></div></div>
+      <p class="counter" id="globalCounter">0 من 0 درس مكتمل</p>
+    </section>
+
+    <!-- كارت النهارده -->
+    <section class="today-card">
+      <div class="today-head">
+        <h2>📅 النهارده</h2>
+        <span class="streak" id="streakBadge">🔥 0 يوم متتالي</span>
+      </div>
+
+      <div class="progress-top">
+        <span>هدف اليوم</span>
+        <span class="pct" id="todayPct">0%</span>
+      </div>
+      <div class="bar"><div class="bar-fill" id="todayBarFill"></div></div>
+      <p class="counter" id="todayCounter">0 من 60 دقيقة</p>
+
+      <div class="goal-row">
+        <label for="goalInput">الهدف اليومي (دقيقة)</label>
+        <input type="number" id="goalInput" min="1" max="1440" value="60">
+      </div>
+
+      <div class="minutes-row">
+        <input type="number" id="minutesInput" min="1" max="1440" placeholder="مثلاً 30">
+        <button id="studiedBtn" type="button">ذاكرت النهارده ✅</button>
+      </div>
+
+      <div class="note-box">
+        <label for="noteInput">اتعلمت إيه النهارده؟</label>
+        <textarea id="noteInput" rows="3" maxlength="300" placeholder="اكتب أهم حاجة اتعلمتها النهارده..."></textarea>
+      </div>
+    </section>
+
+    <!-- إضافة كورس -->
+    <form class="add-form" id="courseForm">
+      <input type="text" id="courseInput" placeholder="اسم الكورس..." autocomplete="off" maxlength="60">
+      <button type="submit">إضافة كورس</button>
+    </form>
+
+    <!-- الكورسات -->
+    <section class="courses-list" id="coursesList"></section>
+    <p class="empty" id="emptyMsg">لا توجد كورسات بعد. ابدأ بإضافة كورس 👆</p>
+
+  </main>
+
+  <script src="app.js"></script>
+
+  <!-- تسجيل Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('SW registered:', reg.scope))
+          .catch(err => console.error('SW error:', err));
+      });
+    }
+  </script>
+</body>
+</html>
