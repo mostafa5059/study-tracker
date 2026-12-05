@@ -1,7 +1,6 @@
 const STORAGE_KEY = 'study-tracker-v3';
-const OLD_KEY     = 'study-tracker-courses-v2'; // للترقية من النسخة القديمة
+const OLD_KEY     = 'study-tracker-courses-v2';
 
-/* عناصر اليوم */
 const todayPctEl   = document.getElementById('todayPct');
 const todayBarFill = document.getElementById('todayBarFill');
 const todayCounter = document.getElementById('todayCounter');
@@ -11,7 +10,6 @@ const minutesInput = document.getElementById('minutesInput');
 const studiedBtn   = document.getElementById('studiedBtn');
 const noteInput    = document.getElementById('noteInput');
 
-/* عناصر الكورسات */
 const courseForm   = document.getElementById('courseForm');
 const courseInput  = document.getElementById('courseInput');
 const coursesList  = document.getElementById('coursesList');
@@ -20,15 +18,12 @@ const globalPct    = document.getElementById('globalPct');
 const globalBarFill= document.getElementById('globalBarFill');
 const globalCounter= document.getElementById('globalCounter');
 
-/* ---------- الحالة والتخزين ---------- */
 let state = loadState();
-saveState(); // يضمن الحفظ (حتى لو كان ترحيل)
+saveState();
 
 function loadState(){
   let s = null;
   try { s = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch(e){}
-
-  // ترحيل تلقائي من النسخة القديمة (الكورسات بس)
   if (!s){
     let oldCourses = [];
     try { oldCourses = JSON.parse(localStorage.getItem(OLD_KEY)) || []; } catch(e){}
@@ -48,7 +43,6 @@ function uid(){
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 }
 
-/* ---------- أدوات التاريخ ---------- */
 function dayKey(d = new Date()){
   const y = d.getFullYear();
   const m = String(d.getMonth()+1).padStart(2,'0');
@@ -62,11 +56,6 @@ function todayEntry(){
   return state.log[k];
 }
 
-/**
- * الـstreak = عدد الأيام المتتالية اللي فيها دقايق > 0
- * لو النهارده لسه مفيش دقايق، نبدأ العدّ من إمبارح
- * (عشان الـstreak مايتكسرش غير لما تعدّي يوم كامل من غير مذاكرة)
- */
 function calcStreak(){
   let streak = 0;
   const d = new Date();
@@ -83,7 +72,6 @@ function calcStreak(){
   return streak;
 }
 
-/* ---------- رسم اليوم ---------- */
 function renderToday(){
   const entry   = todayEntry();
   const goal    = state.dailyGoal;
@@ -97,7 +85,6 @@ function renderToday(){
   const streak = calcStreak();
   streakBadge.textContent = `🔥 ${streak} يوم متتالي`;
 
-  // تنبيه بصري لو الـstreak موجود بس النهارده لسه مذاكرتش
   if (streak > 0 && minutes === 0) streakBadge.classList.add('warn');
   else                             streakBadge.classList.remove('warn');
 }
@@ -109,7 +96,6 @@ function initToday(){
   renderToday();
 }
 
-/* ---------- عمليات اليوم ---------- */
 function addMinutes(m){
   const entry = todayEntry();
   entry.minutes = (entry.minutes || 0) + m;
@@ -119,7 +105,7 @@ function addMinutes(m){
 
 studiedBtn.addEventListener('click', () => {
   const raw = parseInt(minutesInput.value, 10);
-  const minutes = Number.isFinite(raw) && raw > 0 ? raw : 25; // افتراضي 25 لو فاضي
+  const minutes = Number.isFinite(raw) && raw > 0 ? raw : 25;
   addMinutes(minutes);
   minutesInput.value = '';
   minutesInput.focus();
@@ -155,7 +141,6 @@ noteInput.addEventListener('blur', () => {
   saveState();
 });
 
-/* ---------- تقدم الكورسات ---------- */
 function calcProgress(lessons){
   const total = lessons.length;
   const done  = lessons.filter(l => l.done).length;
@@ -175,7 +160,6 @@ function updateGlobalProgress(){
   globalCounter.textContent  = `${done} من ${total} درس مكتمل`;
 }
 
-/* ---------- رسم كورس ---------- */
 function renderCourse(course){
   const article = document.createElement('article');
   article.className = 'course';
@@ -191,7 +175,6 @@ function renderCourse(course){
   const delBtn = document.createElement('button');
   delBtn.className = 'del-course';
   delBtn.textContent = '✕';
-  delBtn.setAttribute('aria-label', 'حذف الكورس');
   delBtn.addEventListener('click', () => {
     if (confirm(`حذف كورس "${course.name}" وكل دروسه؟`)) deleteCourse(course.id);
   });
@@ -240,7 +223,6 @@ function renderCourse(course){
       const check = document.createElement('button');
       check.className = 'check';
       check.textContent = lesson.done ? '✓' : '';
-      check.setAttribute('aria-label', lesson.done ? 'إلغاء الإكمال' : 'إكمال الدرس');
       check.addEventListener('click', () => toggleLesson(course.id, lesson.id));
 
       const span = document.createElement('span');
@@ -250,7 +232,6 @@ function renderCourse(course){
       const del = document.createElement('button');
       del.className = 'del';
       del.textContent = '✕';
-      del.setAttribute('aria-label', 'حذف الدرس');
       del.addEventListener('click', () => deleteLesson(course.id, lesson.id));
 
       li.append(check, span, del);
@@ -266,12 +247,10 @@ function renderCourse(course){
   input.type = 'text';
   input.placeholder = 'أضف درس...';
   input.maxLength = 80;
-  input.autocomplete = 'off';
 
   const btn = document.createElement('button');
   btn.type = 'submit';
   btn.textContent = '+';
-  btn.setAttribute('aria-label', 'إضافة درس');
 
   form.append(input, btn);
   form.addEventListener('submit', e => {
@@ -298,7 +277,6 @@ function renderCourses(){
   updateGlobalProgress();
 }
 
-/* ---------- عمليات الكورسات ---------- */
 function addCourse(name){
   state.courses.push({ id: uid(), name, lessons: [] });
   saveState(); renderCourses();
@@ -328,7 +306,6 @@ function deleteLesson(courseId, lessonId){
   saveState(); renderCourses();
 }
 
-/* ---------- إضافة كورس ---------- */
 courseForm.addEventListener('submit', e => {
   e.preventDefault();
   const name = courseInput.value.trim();
@@ -338,6 +315,5 @@ courseForm.addEventListener('submit', e => {
   courseInput.focus();
 });
 
-/* ---------- الإقلاع ---------- */
 initToday();
 renderCourses();
